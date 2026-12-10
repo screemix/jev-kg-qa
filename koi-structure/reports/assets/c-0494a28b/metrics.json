@@ -1,0 +1,50 @@
+{
+  "by_limit": {
+    "5": {
+      "limit": 463,
+      "correct": 185,
+      "baseline": 174,
+      "reachable": 212,
+      "gained": 13,
+      "lost": 2,
+      "limit_correct": 11,
+      "stop": 652,
+      "stop_correct": 174
+    },
+    "10": {
+      "stop": 753,
+      "correct": 191,
+      "baseline": 190,
+      "reachable": 222,
+      "gained": 3,
+      "lost": 2,
+      "stop_correct": 190,
+      "limit": 362,
+      "limit_correct": 1
+    },
+    "15": {
+      "stop": 792,
+      "correct": 197,
+      "baseline": 195,
+      "reachable": 227,
+      "gained": 4,
+      "lost": 2,
+      "stop_correct": 195,
+      "limit": 323,
+      "limit_correct": 2
+    },
+    "20": {
+      "stop": 823,
+      "correct": 197,
+      "baseline": 195,
+      "reachable": 227,
+      "gained": 4,
+      "lost": 2,
+      "stop_correct": 195,
+      "limit": 292,
+      "limit_correct": 2
+    }
+  },
+  "requests": 2263,
+  "cost_usd": 0.01422482
+}

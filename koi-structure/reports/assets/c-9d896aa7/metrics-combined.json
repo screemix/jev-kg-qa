@@ -1,0 +1,32 @@
+{
+  "questions": 1115,
+  "limits": {
+    "15": {
+      "correct": 370,
+      "reachable": 398,
+      "stop": 1109,
+      "limit": 6
+    },
+    "20": {
+      "correct": 370,
+      "reachable": 398,
+      "stop": 1111,
+      "limit": 4
+    },
+    "30": {
+      "correct": 370,
+      "reachable": 398,
+      "stop": 1115
+    }
+  },
+  "paired": {
+    "15-20": {
+      "new_correct": 0,
+      "lost_correct": 0
+    },
+    "20-30": {
+      "new_correct": 0,
+      "lost_correct": 0
+    }
+  }
+}

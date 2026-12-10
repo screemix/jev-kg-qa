@@ -1,0 +1,19 @@
+{
+    "git-hash-index": "ade7153",
+    "git-hash-server": "ade7153",
+    "name-index": "no index name specified",
+    "name-text-index": "",
+    "num-entity-occurrences": 0,
+    "num-objects-internal": 0,
+    "num-objects-normal": 502440881,
+    "num-permutations": 6,
+    "num-predicates-internal": 2587,
+    "num-predicates-normal": 784977,
+    "num-subjects-internal": 0,
+    "num-subjects-normal": 125144313,
+    "num-text-records": 0,
+    "num-triples-internal": 1532961884,
+    "num-triples-normal": 3124791163,
+    "num-word-occurrences": 0,
+    "version-server": "v0.6.0-482-gade71539"
+}
