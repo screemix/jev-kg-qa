@@ -1,0 +1,33 @@
+{
+  "worker_id": "w03",
+  "judgments": [
+    {
+      "their_paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "my_paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "similar": true,
+      "confidence": 0.99,
+      "rationale": "Обе системы извлекают из Freebase пути от сущностей вопроса и передают их языковой модели для генерации ответа. При обучении обе используют кратчайшие пути до известных ответов. RoG сначала генерирует последовательности отношений и затем ищет соответствующие им пути ограниченным поиском в ширину. RPO-RAG оценивает отношения по мере расширения путей и отсекает кандидатов динамическим лучевым поиском."
+    },
+    {
+      "their_paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "my_paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "similar": false,
+      "confidence": 0.96,
+      "rationale": "ChatKBQA использует поиск по сходству, чтобы сопоставить элементы уже сгенерированного S-выражения с идентификаторами и предикатами Freebase. Ответ возвращает первый исполнимый запрос SPARQL. В RPO-RAG оценка сходства направляет расширение путей в графе, а языковая модель генерирует ответ по извлечённым путям, сгруппированным по конечным сущностям."
+    },
+    {
+      "their_paper_title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+      "my_paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "similar": true,
+      "confidence": 0.89,
+      "rationale": "Обе системы оценивают семантическую близость отношений Freebase к самому вопросу и используют эту оценку для отбора кандидатов. Первая извлекает ближайшие отношения через FAISS и повторно ранжирует их перед генерацией S-выражения, а ответ получает исполнением SPARQL. RPO-RAG применяет оценку отношений при расширении путей и передаёт отобранные пути языковой модели для генерации ответа."
+    },
+    {
+      "their_paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "my_paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "similar": true,
+      "confidence": 0.99,
+      "rationale": "Обе системы передают языковой модели пути от сущностей вопроса до кандидатов в ответы как контекст для генерации. GNN-RAG сначала ранжирует узлы графовой нейронной сетью и затем извлекает кратчайшие пути до них. RPO-RAG ранжирует расширения путей по отношениям, фильтрует конечные сущности по предсказанным типам ответа и группирует пути по этим сущностям."
+    }
+  ]
+}

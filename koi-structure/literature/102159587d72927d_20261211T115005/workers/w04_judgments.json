@@ -1,0 +1,33 @@
+{
+  "worker_id": "w04",
+  "judgments": [
+    {
+      "their_paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "my_paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "similar": true,
+      "confidence": "high",
+      "rationale": "Оба метода используют кратчайшие пути от сущностей вопроса до известных ответов при обучении и передают извлечённые из графа пути языковой модели для генерации ответа. RoG сначала генерирует последовательности отношений и ищет соответствующие им пути. RPO-RAG оценивает расширения путей с помощью Sentence-BERT и группирует найденные пути по конечным сущностям."
+    },
+    {
+      "their_paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "my_paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "similar": true,
+      "confidence": "high",
+      "rationale": "В обоих методах языковая модель сначала строит по вопросу символическое представление, которое затем применяется к Freebase. RoG генерирует последовательности отношений, извлекает соответствующие пути и по ним генерирует ответ. ChatKBQA генерирует S-выражения, сопоставляет их элементы с идентификаторами Freebase и возвращает результат первого исполнимого запроса SPARQL."
+    },
+    {
+      "their_paper_title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+      "my_paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "similar": false,
+      "confidence": "medium",
+      "rationale": "Обе системы используют отношения графа для обработки вопроса, но выполняют разные операции. В многозадачном методе поиск и ранжирование отношений предшествуют генерации S-выражений, а ответ берётся из первого непустого результата SPARQL. В RoG сгенерированные последовательности отношений ограничивают обход графа, и найденные пути служат контекстом для генерации ответа."
+    },
+    {
+      "their_paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "my_paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "similar": true,
+      "confidence": "high",
+      "rationale": "Оба метода передают языковой модели пути от сущностей вопроса как основание для генерации ответа. GNN-RAG сначала ранжирует узлы-кандидаты графовой нейронной сетью и извлекает кратчайшие пути к ним. RoG сначала генерирует последовательности отношений и извлекает соответствующие пути. Вариант GNN-RAG +RA объединяет пути обоих методов."
+    }
+  ]
+}

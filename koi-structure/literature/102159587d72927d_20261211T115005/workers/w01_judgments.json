@@ -1,0 +1,26 @@
+{
+  "worker_id": "w01",
+  "judgments": [
+    {
+      "their_paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "my_paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "similar": true,
+      "confidence": 0.98,
+      "rationale": "Оба метода передают языковой модели пути от сущностей вопроса до кандидатов ответа. RPO-RAG оценивает расширения путей по отношениям, фильтрует конечные узлы по предсказанным типам ответа и группирует пути по этим узлам. GNN-RAG сначала ранжирует узлы графовой нейронной сетью, затем извлекает кратчайшие пути до них."
+    },
+    {
+      "their_paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "my_paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "similar": true,
+      "confidence": 0.99,
+      "rationale": "Оба метода подают найденные пути из графа языковой модели для генерации ответа. RoG генерирует последовательности отношений и извлекает соответствующие пути ограниченным поиском в ширину. Базовый GNN-RAG извлекает кратчайшие пути до узлов, ранжированных графовой нейронной сетью, а вариант +RA дополняет их путями из RoG."
+    },
+    {
+      "their_paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "my_paper_title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+      "similar": true,
+      "confidence": 0.99,
+      "rationale": "Оба метода генерируют кандидаты S-выражений, связывают их элементы с Freebase и исполняют преобразованные запросы SPARQL. ChatKBQA генерирует выражения до поиска соответствий сущностей и отношений. GMT-KBQA извлекает кандидатов сущностей и отношений до генерации и использует их в многозадачной модели."
+    }
+  ]
+}

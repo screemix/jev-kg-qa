@@ -1,0 +1,1380 @@
+{
+  "findings": [
+    {
+      "method": "GMT-KBQA",
+      "paper_title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+      "paper_url": "https://aclanthology.org/2022.coling-1.145.pdf",
+      "answer": "Модели BERT-base-uncased и T5-base используются для поиска элементов графа и построения запроса. Ответом служат результаты исполнения запроса на Freebase.",
+      "solution_summary": "ELQ и словарь упоминаний FACC1 дают кандидатов сущностей. Два независимых кодировщика BERT помещают вопросы и отношения в общее пространство, FAISS извлекает ближайшие отношения, а BERT cross-encoder меняет их порядок по релевантности. Модель с общим кодировщиком T5 совместно обучается классифицировать отношения, разрешать неоднозначность сущностей и генерировать нормализованные S-выражения. Система восстанавливает идентификаторы, преобразует выражения в SPARQL и исполняет кандидаты из лучевого поиска до первого непустого результата.",
+      "quotes": [
+        {
+          "text": "they are executed in turn until a non-empty query result is returned",
+          "why": "Указывает, как модель выбирает результат при исполнении нескольких запросов.",
+          "source_location": "§3.1, p. 1691"
+        }
+      ],
+      "evaluation": {
+        "source_location": "Table 1, p. 1692",
+        "unit": "%",
+        "columns": [
+          "method",
+          "CWQ Acc.",
+          "CWQ macro F1",
+          "WebQSP Acc.",
+          "WebQSP macro F1"
+        ],
+        "rows": [
+          [
+            "QGG",
+            null,
+            40.4,
+            null,
+            74
+          ],
+          [
+            "BART-large",
+            null,
+            68.2,
+            null,
+            74.6
+          ],
+          [
+            "CBR-KBQA",
+            67.1,
+            70,
+            69.9,
+            72.8
+          ],
+          [
+            "ReTraCk (oracle entity linking)",
+            null,
+            null,
+            null,
+            74.7
+          ],
+          [
+            "RnG-KBQA",
+            null,
+            null,
+            71.1,
+            75.6
+          ],
+          [
+            "GMT-KBQA",
+            72.2,
+            77,
+            73.1,
+            76.6
+          ]
+        ],
+        "top_three_by_metric": {
+          "CWQ Acc.": [
+            "GMT-KBQA",
+            "CBR-KBQA"
+          ],
+          "CWQ macro F1": [
+            "GMT-KBQA",
+            "CBR-KBQA",
+            "BART-large"
+          ],
+          "WebQSP Acc.": [
+            "GMT-KBQA",
+            "RnG-KBQA",
+            "CBR-KBQA"
+          ],
+          "WebQSP macro F1": [
+            "GMT-KBQA",
+            "RnG-KBQA",
+            "ReTraCk (oracle entity linking)"
+          ]
+        }
+      },
+      "ablation_strengths": [
+        {
+          "finding": "Связывание сущностей после многозадачного обучения повышает F1 с 68.8 до 72.3 на CWQ и с 62.6 до 76.1 на WebQSP при снижении полноты. F1 связывания отношений растёт с 77.3 до 81.4 и с 65.4 до 72.1 соответственно.",
+          "source_location": "Table 2, p. 1692"
+        },
+        {
+          "finding": "На CWQ и WebQSP удаление разрешения неоднозначности сущностей снижает F1 на 4.3 и 1.7 п. п., удаление классификации отношений — на 1.1 и 1.5 п. п., удаление обеих задач — на 3.0 и 1.9 п. п. Простое добавление найденных кандидатов к T5-base снижает F1 с 74.0 до 71.4 и с 74.7 до 72.9. С эталонными сущностями и отношениями T5-base достигает 94.1 и 94.8.",
+          "source_location": "Tables 3–4, p. 1693"
+        },
+        {
+          "finding": "На вопросах с сущностями или отношениями, отсутствовавшими в обучающей выборке, F1 растёт с 64.9 до 68.5 на CWQ и с 64.5 до 66.6 на WebQSP. При увеличении ширины луча с 1 до 50 F1 растёт с 62.2 до 77.0 и с 70.5 до 76.6.",
+          "source_location": "Tables 5–6, pp. 1693–1694"
+        },
+        {
+          "finding": "Авторы связывают результаты CBR-KBQA с использованием похожих пар вопрос–запрос и дополнительной обработкой отношений, отсутствующих в этих парах. RnG-KBQA сочетает ранжирование и генерацию для охвата и обобщения. ReTraCk в таблице получает эталонные результаты связывания сущностей. Отдельных абляций этих методов в статье нет.",
+          "source_location": "Table 1 and §3.2, p. 1692"
+        }
+      ],
+      "source_locations": [
+        "§§2.2–2.3, pp. 1689–1691",
+        "§§3.1–3.3 and Tables 1–6, pp. 1691–1694"
+      ]
+    },
+    {
+      "method": "GNN-RAG",
+      "paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "paper_url": "https://aclanthology.org/2025.findings-acl.856.pdf",
+      "answer": "Графовая нейронная сеть ранжирует узлы-кандидаты, а дообученная Llama2-Chat-7B генерирует ответы по извлечённым путям. В экспериментах с длинным контекстом используется Llama-3.1-8B.",
+      "solution_summary": "Система выделяет плотный подграф по связанным с вопросом сущностям и PageRank. GNN по умолчанию использует шесть слоёв, три представления частей вопроса и повторный обход из исходных сущностей после третьего слоя. Она обучается классифицировать узлы по парам вопрос–ответ. Кратчайшие пути от сущностей вопроса до узлов-кандидатов преобразуются в текст для языковой модели. +RA объединяет эти пути с результатами RoG, который генерирует исполняемые последовательности отношений. +Route переключается на длинный контекст SubgraphRAG, когда все ответы, предложенные по путям, присутствуют в этом контексте. При отсутствии хотя бы одного ответа используется результат по путям.",
+      "quotes": [
+        {
+          "text": "the shortest paths connecting the question entities to the candidate answers",
+          "why": "Уточняет, какие пути из графа становятся контекстом для языковой модели.",
+          "source_location": "§4.2, p. 16687"
+        }
+      ],
+      "evaluation": {
+        "main": {
+          "source_location": "Table 1, p. 16688",
+          "unit": "%",
+          "columns": [
+            "method",
+            "WebQSP Hit",
+            "WebQSP F1",
+            "CWQ Hit",
+            "CWQ F1"
+          ],
+          "rows": [
+            [
+              "UniKGQA",
+              77.2,
+              72.2,
+              51.2,
+              49.1
+            ],
+            [
+              "ReaRev + LMSR",
+              77.5,
+              72.8,
+              53.3,
+              49.7
+            ],
+            [
+              "ToG+GPT-4",
+              82.6,
+              null,
+              69.5,
+              null
+            ],
+            [
+              "RoG-7B",
+              85.7,
+              70.8,
+              62.6,
+              56.2
+            ],
+            [
+              "GNN-RAG",
+              85.7,
+              71.3,
+              66.8,
+              59.4
+            ],
+            [
+              "GNN-RAG+RA",
+              90.7,
+              73.5,
+              68.7,
+              60.4
+            ],
+            [
+              "SubgraphRAG",
+              89.4,
+              null,
+              68.6,
+              null
+            ],
+            [
+              "GNN-RAG+Route",
+              90.1,
+              null,
+              72.4,
+              null
+            ],
+            [
+              "GNN-RAG+RA+Route",
+              91,
+              null,
+              73.3,
+              null
+            ]
+          ],
+          "top_three_by_metric": {
+            "WebQSP Hit": [
+              "GNN-RAG+RA+Route",
+              "GNN-RAG+RA",
+              "GNN-RAG+Route"
+            ],
+            "WebQSP F1": [
+              "GNN-RAG+RA",
+              "ReaRev + LMSR",
+              "UniKGQA"
+            ],
+            "CWQ Hit": [
+              "GNN-RAG+RA+Route",
+              "GNN-RAG+Route",
+              "ToG+GPT-4"
+            ],
+            "CWQ F1": [
+              "GNN-RAG+RA",
+              "GNN-RAG",
+              "RoG-7B"
+            ]
+          },
+          "metric_note": "Hit означает наличие хотя бы одного эталонного ответа при точном совпадении. Для строк с длинным контекстом в этой таблице опубликован Hit."
+        },
+        "complex_questions": {
+          "source_location": "Table 2, p. 16688",
+          "unit": "%",
+          "columns": [
+            "method",
+            "WebQSP multi-hop F1",
+            "WebQSP multi-entity F1",
+            "CWQ multi-hop F1",
+            "CWQ multi-entity F1",
+            "MetaQA-3 multi-hop H@1"
+          ],
+          "rows": [
+            [
+              "LLM (No RAG)",
+              48.4,
+              61.5,
+              33.7,
+              32.3,
+              29.7
+            ],
+            [
+              "GNN",
+              58.8,
+              70.4,
+              57.7,
+              54.2,
+              98.6
+            ],
+            [
+              "RoG",
+              63.3,
+              65.1,
+              59.3,
+              58.3,
+              84.8
+            ],
+            [
+              "SubgraphRAG",
+              65.8,
+              54.9,
+              55.8,
+              52.3,
+              null
+            ],
+            [
+              "GNN-RAG",
+              69.8,
+              82.3,
+              68.2,
+              64.8,
+              98.6
+            ],
+            [
+              "GNN-RAG+RA",
+              71.1,
+              88.8,
+              69.3,
+              65.6,
+              98.6
+            ]
+          ],
+          "metric_note": "На MetaQA-3 первое место делят GNN, GNN-RAG и GNN-RAG+RA с H@1 98.6."
+        },
+        "retrieval_CWQ": {
+          "source_location": "Table 3, p. 16688",
+          "columns": [
+            "method",
+            "median KG tokens",
+            "retrieval Hit@1 (%)",
+            "retrieval Hit@10 (%)",
+            "answer F1 (%)"
+          ],
+          "rows": [
+            [
+              "RoG",
+              201,
+              25.9,
+              54.5,
+              56.2
+            ],
+            [
+              "SubgraphRAG",
+              1442,
+              26.8,
+              58.7,
+              47.2
+            ],
+            [
+              "GNN-RAG",
+              114,
+              52.9,
+              64.1,
+              59.4
+            ],
+            [
+              "GNN-RAG+RA",
+              362,
+              52.9,
+              71.1,
+              60.4
+            ],
+            [
+              "GNN",
+              null,
+              52.9,
+              63.8,
+              47.8
+            ]
+          ]
+        }
+      },
+      "ablation_strengths": [
+        {
+          "finding": "Последовательность конфигураций GNN даёт следующий F1 на WebQSP и CWQ: два слоя и одно представление — 69.8 и 49.4, три слоя и одно представление — 70.4 и 50.1, три слоя и три представления — 70.6 и 53.3, шесть слоёв с повторным обходом и три представления — 71.3 и 59.4. В последнем переходе совместно меняются глубина и режим обхода.",
+          "source_location": "Table 4, p. 16689"
+        },
+        {
+          "finding": "На CWQ объединение путей GNN и RoG повышает Hit@10 извлечения с 64.1 до 71.1 и F1 ответов с 59.4 до 60.4 при росте медианы контекста со 114 до 362 токенов. На WebQSP с несколькими сущностями +RA повышает F1 с 82.3 до 88.8.",
+          "source_location": "Tables 2–3, p. 16688"
+        },
+        {
+          "finding": "На CWQ маршрутизация к длинному контексту поднимает Hit до 72.4, сочетание маршрутизации с +RA — до 73.3, а один SubgraphRAG получает 68.6. Маршрутизация использует контекст путей для ответов, отсутствующих среди извлечённых текстовым методом троек, и более широкий контекст в остальных случаях.",
+          "source_location": "§4.3, p. 16687 and Table 1, p. 16688"
+        }
+      ],
+      "source_locations": [
+        "Figure 3 and §§4.1–4.3, pp. 16686–16687",
+        "§§5–6 and Tables 1–4, pp. 16687–16689"
+      ]
+    },
+    {
+      "method": "ChatKBQA",
+      "paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "paper_url": "https://aclanthology.org/2024.findings-acl.122.pdf",
+      "answer": {
+        "models": "The main evaluation uses LoRA-tuned Llama-2-7B on WebQSP and Llama-2-13B on CWQ, with beam sizes 15 and 8 respectively and SimCSE for entity and relation grounding. The paper also tests Baichuan2-7B, Baichuan2-13B and ChatGLM2-6B as generators and Contriever and BM25 as retrievers. Baselines include information retrieval, stepwise and sequence-to-sequence semantic parsing, and LLM-based methods.",
+        "difference_from_our_approach": "The project approach was not supplied, so a direct comparison is undetermined. The comparison in the paper concerns pipeline order: ChatKBQA generates logical forms from the question before grounding them in Freebase, while retrieve-then-generate baselines use retrieved material to condition generation.",
+        "ranking": "ChatKBQA leads all six columns in Table 1 among rows without oracle entity linking. The next methods depend on the benchmark and metric. The paper supplies no aggregate ranking, and several baselines report only one score."
+      },
+      "solution_summary": "A fine-tuned LLM generates candidate S-expressions from a natural-language question. Similarity retrieval maps entity mentions to Freebase identifiers and relation strings to graph predicates. The system converts grounded candidates to SPARQL in order and returns the answer set from the first executable query.",
+      "quotes": [
+        {
+          "text": "first generating the logical form with fine-tuned LLMs",
+          "why": "Identifies the stage that precedes graph grounding.",
+          "source_location": "Abstract, p. 2039"
+        },
+        {
+          "text": "using oracle entity linking annotations",
+          "why": "Explains the asterisk and the difference in evaluation conditions.",
+          "source_location": "Table 1 caption, p. 2044"
+        }
+      ],
+      "evaluation": {
+        "source_location": "§§5.1–5.2, Table 1, p. 2044. Expanded baseline comparison in Appendix D, Table 5, p. 2052.",
+        "units": "Percent. Null means unreported. An asterisk denotes oracle entity linking annotations.",
+        "metrics": "F1 measures coverage of the answer set, Hits@1 measures top-ranked answer correctness, and Acc measures strict exact-match accuracy.",
+        "columns": [
+          "Method",
+          "WebQSP F1",
+          "WebQSP Hits@1",
+          "WebQSP Acc",
+          "CWQ F1",
+          "CWQ Hits@1",
+          "CWQ Acc"
+        ],
+        "table_1": [
+          [
+            "KV-Mem",
+            34.5,
+            46.7,
+            null,
+            15.7,
+            21.1,
+            null
+          ],
+          [
+            "PullNet",
+            null,
+            68.1,
+            null,
+            null,
+            47.2,
+            null
+          ],
+          [
+            "EmbedKGQA*",
+            null,
+            66.6,
+            null,
+            null,
+            44.7,
+            null
+          ],
+          [
+            "NSM+h*",
+            67.4,
+            74.3,
+            null,
+            44,
+            48.8,
+            null
+          ],
+          [
+            "TransferNet",
+            null,
+            71.4,
+            null,
+            null,
+            48.6,
+            null
+          ],
+          [
+            "Subgraph Retrieval*",
+            64.1,
+            69.5,
+            null,
+            47.1,
+            50.2,
+            null
+          ],
+          [
+            "STAGG",
+            71.7,
+            null,
+            63.9,
+            null,
+            null,
+            null
+          ],
+          [
+            "UHop",
+            68.5,
+            null,
+            null,
+            29.8,
+            null,
+            null
+          ],
+          [
+            "Topic Units",
+            67.9,
+            68.2,
+            null,
+            36.5,
+            39.3,
+            null
+          ],
+          [
+            "QGG",
+            74,
+            73,
+            null,
+            40.4,
+            44.1,
+            null
+          ],
+          [
+            "UniKGQA*",
+            72.2,
+            77.2,
+            null,
+            49.4,
+            51.2,
+            null
+          ],
+          [
+            "CBR-KBQA",
+            72.8,
+            null,
+            69.9,
+            70,
+            70.4,
+            67.1
+          ],
+          [
+            "RnG-KBQA",
+            75.6,
+            null,
+            71.1,
+            null,
+            null,
+            null
+          ],
+          [
+            "Program Transfer*",
+            76.5,
+            74.6,
+            null,
+            58.7,
+            58.1,
+            null
+          ],
+          [
+            "TIARA*",
+            78.9,
+            75.2,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "GMT-KBQA",
+            76.6,
+            null,
+            73.1,
+            77,
+            null,
+            72.2
+          ],
+          [
+            "UnifiedSKG",
+            73.9,
+            null,
+            null,
+            68.8,
+            null,
+            null
+          ],
+          [
+            "DecAF",
+            78.8,
+            82.1,
+            null,
+            null,
+            70.4,
+            null
+          ],
+          [
+            "FC-KBQA",
+            76.9,
+            null,
+            null,
+            56.4,
+            null,
+            null
+          ],
+          [
+            "StructGPT*",
+            72.6,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "Pangu",
+            79.6,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "ToG*",
+            null,
+            82.6,
+            null,
+            null,
+            69.5,
+            null
+          ],
+          [
+            "ChatKBQA",
+            79.8,
+            83.2,
+            73.8,
+            77.8,
+            82.7,
+            73.3
+          ],
+          [
+            "ChatKBQA*",
+            83.5,
+            86.4,
+            77.8,
+            81.3,
+            86,
+            76.8
+          ]
+        ],
+        "top_three_without_oracle_linking": {
+          "WebQSP F1": [
+            [
+              "ChatKBQA",
+              79.8
+            ],
+            [
+              "Pangu",
+              79.6
+            ],
+            [
+              "UniK-QA",
+              79.1
+            ]
+          ],
+          "WebQSP Hits@1": [
+            [
+              "ChatKBQA",
+              83.2
+            ],
+            [
+              "DecAF",
+              82.1
+            ],
+            [
+              "SKP",
+              79.6
+            ]
+          ],
+          "WebQSP Acc": [
+            [
+              "ChatKBQA",
+              73.8
+            ],
+            [
+              "GMT-KBQA",
+              73.1
+            ],
+            [
+              "RnG-KBQA",
+              71.1
+            ]
+          ],
+          "CWQ F1": [
+            [
+              "ChatKBQA",
+              77.8
+            ],
+            [
+              "GMT-KBQA",
+              77
+            ],
+            [
+              "CBR-KBQA",
+              70
+            ]
+          ],
+          "CWQ Hits@1": [
+            [
+              "ChatKBQA",
+              82.7
+            ],
+            [
+              "CBR-KBQA",
+              70.4
+            ],
+            [
+              "DecAF",
+              70.4
+            ]
+          ],
+          "CWQ Acc": [
+            [
+              "ChatKBQA",
+              73.3
+            ],
+            [
+              "GMT-KBQA",
+              72.2
+            ],
+            [
+              "CBR-KBQA",
+              67.1
+            ]
+          ]
+        },
+        "ranking_notes": "The rankings use the expanded Table 5, excluding oracle rows and retaining ties. In Table 1 alone, DecAF (78.8) is third for WebQSP F1 and UniKGQA is marked as oracle, making TransferNet (71.4) third for WebQSP Hits@1 among non-oracle rows. If all rows are sorted together, ChatKBQA* and ChatKBQA occupy the first two positions in every column. The next entries in metric order are Pangu, ToG*, GMT-KBQA, GMT-KBQA, CBR-KBQA and DecAF tied, and GMT-KBQA. Table 3 separately reports 82.6/85.2/77.5 for WebQSP with Llama-2-13B, LoRA and SimCSE at beam size 8, exceeding the non-oracle WebQSP row labeled best in Table 1. The rankings above retain the comparison-table figures as published."
+      },
+      "ablation_strengths": [
+        {
+          "method": "ChatKBQA",
+          "evidence": "F1 exceeded 70% with 20% of the fine-tuning data. Across beam sizes, the authors report about a 15 percentage-point average F1 gain from entity retrieval and about a 5-point gain from relation retrieval. Beam search improves the chance of producing an executable query.",
+          "source_location": "§5.3 and Figure 4(a–b), pp. 2044–2045; Appendix F, p. 2054"
+        },
+        {
+          "method": "ChatKBQA",
+          "evidence": "On WebQSP, Llama-2-7B without retrieval fragments in its generation input achieved EM/BM/SM of 63.5/74.7/91.1. All tested variants with DecAF fragments scored lower on all three measures. In a separate comparison, retrieval from generated logical forms improved average similarity for SimCSE, Contriever and BM25 compared with retrieval from raw questions. The reported efficiency measure was similarity.",
+          "source_location": "§5.4, Table 2, p. 2045; §5.6 and Figure 4(d), pp. 2045–2046"
+        },
+        {
+          "method": "Pangu; UniK-QA; DecAF; SKP",
+          "evidence": "Pangu constructs valid plans incrementally with a symbolic agent and uses a neural LM to score plausibility. UniK-QA converts multiple knowledge formats to text for a shared retriever-reader. DecAF combines direct answer generation with logical-form generation and retrieval from a linearized knowledge base. SKP uses structured pretraining, linearization and interval attention to improve subgraph retrieval and encoding.",
+          "source_location": "Appendix D, pp. 2053–2054"
+        },
+        {
+          "method": "GMT-KBQA; RnG-KBQA; CBR-KBQA; ToG",
+          "evidence": "GMT-KBQA jointly learns entity disambiguation, relation classification and logical-form generation with a shared T5 encoder. RnG-KBQA ranks candidate logical forms and refines them with a generator. CBR-KBQA retrieves and adapts prior question/logical-form pairs and can handle unseen relations without retraining. ToG uses beam search to let an LLM explore multiple graph reasoning paths. These are mechanism descriptions from the assigned paper, which reports ablations for ChatKBQA.",
+          "source_location": "Appendix D, pp. 2053–2054; §5.3, pp. 2044–2045"
+        }
+      ],
+      "method_source_locations": "§4 and Figure 3, pp. 2041–2043; §5.2, p. 2044; §5.7 and Table 3, p. 2046"
+    },
+    {
+      "method": "RPO-RAG",
+      "paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "paper_url": "https://arxiv.org/html/2601.19225v1",
+      "answer": {
+        "models": "Sentence-BERT retrieves graph paths. gte-large-en-v1.5 encodes inputs for answer-type prediction. LoRA-tuned Llama2-7B, Llama3.1-8B, Llama3.2-3B, and Llama3.2-1B are the evaluated answer generators. Graph-based baselines include GraftNet, NSM, SR + NSM, and UniKGQA. Graph-augmented LLM baselines include RoG, GNN-RAG, SubgraphRAG, GCR, and ToG. Vanilla Llama rows serve as controls.",
+        "comparison_with_our_approach": "A description of the project approach was unavailable, so project-specific differences could not be established.",
+        "ranking_scope": "Score rankings are computed independently for each benchmark and metric across Tables 1 and 3 of this paper. Repeated configurations count once. For method-family rankings, each method contributes its best reported configuration for that metric.",
+        "top_three_method_families": {
+          "WebQSP Hit": [
+            [
+              "GCR (ChatGPT)",
+              92.6
+            ],
+            [
+              "SubgraphRAG (GPT-4o-mini)",
+              90.1
+            ],
+            [
+              "RPO-RAG (Llama3.1-8B)",
+              89.9
+            ]
+          ],
+          "WebQSP F1": [
+            [
+              "RPO-RAG (Llama3.1-8B)",
+              81.3
+            ],
+            [
+              "SubgraphRAG (GPT-4o-mini)",
+              77.5
+            ],
+            [
+              "GCR (GPT-4o-mini)",
+              74.1
+            ]
+          ],
+          "CWQ Hit": [
+            [
+              "GCR (GPT-4o-mini)",
+              75.8
+            ],
+            [
+              "RPO-RAG (Llama3.1-8B)",
+              72.3
+            ],
+            [
+              "ToG (GPT-4)",
+              68.5
+            ]
+          ],
+          "CWQ F1": [
+            [
+              "RPO-RAG (Llama3.1-8B)",
+              64.5
+            ],
+            [
+              "GCR (GPT-4o-mini)",
+              61.7
+            ],
+            [
+              "GNN-RAG (Llama2-7B)",
+              59.4
+            ]
+          ]
+        },
+        "top_three_configurations": {
+          "WebQSP Hit": [
+            [
+              "GCR (ChatGPT)",
+              92.6
+            ],
+            [
+              "GCR (GPT-4o-mini)",
+              92.2
+            ],
+            [
+              "SubgraphRAG (GPT-4o-mini)",
+              90.1
+            ]
+          ],
+          "WebQSP F1": [
+            [
+              "RPO-RAG (Llama3.1-8B)",
+              81.3
+            ],
+            [
+              "RPO-RAG (Llama2-7B)",
+              77.8
+            ],
+            [
+              "SubgraphRAG (GPT-4o-mini)",
+              77.5
+            ]
+          ],
+          "CWQ Hit": [
+            [
+              "GCR (GPT-4o-mini)",
+              75.8
+            ],
+            [
+              "GCR (ChatGPT)",
+              72.7
+            ],
+            [
+              "RPO-RAG (Llama3.1-8B)",
+              72.3
+            ]
+          ],
+          "CWQ F1": [
+            [
+              "RPO-RAG (Llama3.1-8B)",
+              64.5
+            ],
+            [
+              "GCR (GPT-4o-mini)",
+              61.7
+            ],
+            [
+              "GCR (ChatGPT)",
+              60.9
+            ]
+          ]
+        },
+        "table_1_only": "RPO-RAG (Llama3.1-8B) leads all four columns. RPO-RAG (Llama2-7B) and RPO-RAG (Llama3.2-3B) place second and third in both WebQSP columns. On CWQ Hit, RPO-RAG (Llama2-7B) and GNN-RAG (Llama2-7B) place second and third. Those two reverse order on CWQ F1."
+      },
+      "solution_summary": "During training, the framework enumerates shortest paths between topic entities and known answers and uses embedding similarity and clustering to retain paths aligned with the question. At inference, Sentence-BERT scores relation expansions, dynamic beam search prunes paths, and the five highest-scored answer types filter their terminal entities. The answer generator learns to prefer relevant intermediate relations and receives retrieved paths grouped by candidate answer, so it can combine evidence from multiple topic entities.",
+      "quotes": [
+        {
+          "text": "paths are grouped by their end entities",
+          "why": "Identifies how the prompt combines graph evidence for each candidate answer.",
+          "source_location": "§3.3, Answer-Centered Prompt Optimization"
+        }
+      ],
+      "evaluation": {
+        "benchmarks": "Both benchmarks use Freebase. WebQSP mainly has 1–2-hop questions. CWQ includes questions requiring up to 4 hops.",
+        "metrics": "Hit measures whether the predicted set contains any correct answer. F1 balances answer precision and recall. Scores use the paper's 0–100 scale.",
+        "tables": [
+          {
+            "source_location": "Table 1, main results",
+            "columns": [
+              "Configuration",
+              "WebQSP Hit",
+              "WebQSP F1",
+              "CWQ Hit",
+              "CWQ F1"
+            ],
+            "rows": [
+              [
+                "GraftNet",
+                66.7,
+                62.4,
+                36.8,
+                32.7
+              ],
+              [
+                "NSM",
+                68.7,
+                62.8,
+                47.6,
+                42.4
+              ],
+              [
+                "SR + NSM",
+                68.9,
+                64.1,
+                50.2,
+                47.1
+              ],
+              [
+                "UniKGQA",
+                77.2,
+                72.2,
+                51.2,
+                49.1
+              ],
+              [
+                "Vanilla Llama2-7B",
+                56.4,
+                36.5,
+                28.4,
+                21.4
+              ],
+              [
+                "Vanilla Llama3.1-8B",
+                55.5,
+                34.8,
+                28.1,
+                22.4
+              ],
+              [
+                "Vanilla Llama3.2-3B",
+                62.5,
+                32.2,
+                19.9,
+                14.4
+              ],
+              [
+                "Vanilla Llama3.2-1B",
+                50.2,
+                28.9,
+                14.3,
+                11.2
+              ],
+              [
+                "RoG (Llama2-7B)",
+                85.7,
+                70.8,
+                62.6,
+                56.2
+              ],
+              [
+                "GNN-RAG (Llama2-7B)",
+                85.7,
+                71.3,
+                66.8,
+                59.4
+              ],
+              [
+                "GNN-RAG (Llama3.1-8B, reproduced)",
+                85.6,
+                70.3,
+                66.6,
+                58
+              ],
+              [
+                "SubgraphRAG (Llama3.1-8B)",
+                86.6,
+                70.6,
+                57,
+                47.2
+              ],
+              [
+                "GCR (Llama3.1-8B, reproduced)",
+                87.2,
+                69.1,
+                60.5,
+                50.4
+              ],
+              [
+                "RPO-RAG (Llama2-7B)",
+                88.3,
+                77.8,
+                68.1,
+                59.2
+              ],
+              [
+                "RPO-RAG (Llama3.1-8B)",
+                89.9,
+                81.3,
+                72.3,
+                64.5
+              ],
+              [
+                "RPO-RAG (Llama3.2-3B)",
+                87.3,
+                76.4,
+                66,
+                57.3
+              ],
+              [
+                "RPO-RAG (Llama3.2-1B)",
+                82.3,
+                69.8,
+                60.3,
+                50.4
+              ]
+            ]
+          },
+          {
+            "source_location": "Table 3, additional configurations. RPO-RAG rows repeat Table 1. Null indicates an unreported score.",
+            "columns": [
+              "Configuration",
+              "WebQSP Hit",
+              "WebQSP F1",
+              "CWQ Hit",
+              "CWQ F1"
+            ],
+            "rows": [
+              [
+                "ToG (ChatGPT)",
+                76.2,
+                null,
+                57.6,
+                null
+              ],
+              [
+                "ToG (GPT-4)",
+                82.6,
+                null,
+                68.5,
+                null
+              ],
+              [
+                "GCR (ChatGPT)",
+                92.6,
+                73.2,
+                72.7,
+                60.9
+              ],
+              [
+                "GCR (GPT-4o-mini)",
+                92.2,
+                74.1,
+                75.8,
+                61.7
+              ],
+              [
+                "SubgraphRAG (GPT-4o-mini)",
+                90.1,
+                77.5,
+                62,
+                54.1
+              ]
+            ]
+          },
+          {
+            "source_location": "Table 2, CWQ mean seconds per question on one RTX 3090",
+            "columns": [
+              "Configuration",
+              "Hit",
+              "Retrieval seconds",
+              "Reasoning seconds",
+              "Total seconds"
+            ],
+            "rows": [
+              [
+                "GNN-RAG (Llama2-7B)",
+                66.8,
+                0.11,
+                0.95,
+                1.06
+              ],
+              [
+                "SubgraphRAG (Llama3.1-8B)",
+                57,
+                0.02,
+                6.12,
+                6.14
+              ],
+              [
+                "GCR (Llama3.1-8B)",
+                60.5,
+                6.84,
+                0.56,
+                7.4
+              ],
+              [
+                "RPO-RAG (Llama2-7B)",
+                68.1,
+                0.07,
+                1.36,
+                1.43
+              ],
+              [
+                "RPO-RAG (Llama3.1-8B)",
+                72.3,
+                0.07,
+                1.1,
+                1.17
+              ]
+            ]
+          }
+        ]
+      },
+      "ablation": {
+        "source_location": "§4.4, Table 4",
+        "columns": [
+          "Configuration",
+          "WebQSP Hit",
+          "WebQSP F1",
+          "CWQ Hit",
+          "CWQ F1"
+        ],
+        "rows": [
+          [
+            "Llama2-7B, full",
+            88.3,
+            77.8,
+            68.1,
+            59.2
+          ],
+          [
+            "Llama2-7B, without relation-aware optimization",
+            81.6,
+            66.5,
+            61.1,
+            54.2
+          ],
+          [
+            "Llama2-7B, without answer-centered prompt",
+            80.3,
+            65.7,
+            58.6,
+            47.5
+          ],
+          [
+            "Llama3.2-3B, full",
+            87.3,
+            76.4,
+            66,
+            57.3
+          ],
+          [
+            "Llama3.2-3B, without relation-aware optimization",
+            78.8,
+            63.4,
+            58.1,
+            55.9
+          ],
+          [
+            "Llama3.2-3B, without answer-centered prompt",
+            78.1,
+            62.7,
+            57.3,
+            46.6
+          ]
+        ],
+        "interpretation": "Both removals reduce every score. Replacing grouped evidence with a flat path list causes the larger drop in every matched comparison, including both WebQSP backbones. On CWQ it lowers F1 by 11.7 points for 7B and 10.7 for 3B."
+      },
+      "strengths": [
+        {
+          "method": "RPO-RAG",
+          "evidence": "Table 4 supports the contributions of relation-level supervision and grouping paths by answer candidate. Table 5 reports relation precision/recall/F1 of 39.2/35.3/35.1 for the semantically sampled CWQ data versus 31.5/35.2/30.8 for RoG-cwq. Table 6 reports retriever accuracy and mean paths of 87.4% and 116 for RPO-RAG, 69.6% and 27 for RoG, and 65.0% and 20 for GNN-RAG. This comparison gives retrieval context alongside differences in path count.",
+          "source_location": "§§3.1–3.3, 4.4–4.5, Tables 4–6"
+        },
+        {
+          "method": "GCR",
+          "evidence": "A KG-Trie constrains LLM path generation to graph-consistent relation sequences. This is the paper's architectural explanation for structurally valid retrieval. Table 3 shows its strongest Hit results with ChatGPT and GPT-4o-mini.",
+          "source_location": "§2.2, §4.3, Table 3, Appendix B.3"
+        },
+        {
+          "method": "SubgraphRAG",
+          "evidence": "An MLP ranks encoded triples in parallel and uses distance from topic entities. Its Llama3.1-8B configuration has the shortest measured retrieval time in Table 2 at 0.02 seconds. The GPT-4o-mini configuration ranks in the top three on both WebQSP metrics.",
+          "source_location": "§2.2, §4.2, Tables 2–3, Appendix B.3"
+        },
+        {
+          "method": "ToG",
+          "evidence": "The LLM explores multiple graph paths and combines their evidence. The GPT-4 configuration ranks third by CWQ Hit among method families. Table 3 supplies Hit scores for ToG.",
+          "source_location": "§4.3, Table 3, Appendix B.3"
+        },
+        {
+          "method": "GNN-RAG",
+          "evidence": "Graph propagation identifies candidate answer nodes and the pipeline extracts paths to them for LLM reasoning. The Llama2-7B configuration ranks third by CWQ F1 among method families and has the fastest total time in Table 2 at 1.06 seconds.",
+          "source_location": "§2.2, §4.2, Tables 1–2, Appendix B.3"
+        }
+      ],
+      "source_checks": [
+        "The §4.2 prose claims that RPO-RAG (Llama2-7B) improves CWQ F1 by 4.9 over GNN-RAG (Llama2-7B). Table 1 gives 59.2 versus 59.4, a decrease of 0.2 points. The rankings use the table values.",
+        "Appendix C documents an incorrect answer despite valid retrieved paths when candidate attribute values are needed."
+      ],
+      "source_locations": {
+        "method": "https://arxiv.org/html/2601.19225v1#S3",
+        "evaluation_and_ablation": "https://arxiv.org/html/2601.19225v1#S4",
+        "implementation_and_baselines": "https://arxiv.org/html/2601.19225v1#A2"
+      }
+    },
+    {
+      "method": "RoG",
+      "paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "paper_url": "https://arxiv.org/html/2310.01061v2",
+      "answer": {
+        "models": "В основном эксперименте RoG использует LLaMA2-Chat-7B для планирования и генерации ответа. Авторы также подключают планировщик RoG к ChatGPT, Alpaca-7B, LLaMA2-Chat-7B и Flan-T5-xl на этапе вывода. Среди методов сравнения представлены модели на эмбеддингах, извлечение подграфов, семантический разбор, LLM без доступа к графу и сочетания LLM с графом знаний.",
+        "comparison_with_our_approach": "Описание подхода проекта не предоставлено. Для сравнения можно использовать три признака RoG: генерация последовательностей отношений, поиск соответствующих путей в графе и генерация ответа по найденным путям.",
+        "ranking": "Тройки лидеров приведены отдельно для каждой метрики по опубликованным значениям таблицы 1. RoG занимает первое место по трём из четырёх метрик и шестое по F1 на WebQSP."
+      },
+      "solution_summary": "Модель генерирует три наиболее вероятные последовательности отношений с помощью лучевого поиска. Ограниченный поиск в ширину от сущностей вопроса извлекает из Freebase пути, соответствующие этим последовательностям. LLaMA2-Chat-7B получает вопрос и найденные пути и генерирует ответ. Для обучения планированию используют кратчайшие пути от сущностей вопроса до известных ответов. Основную модель обучают совместно на обучающих выборках WebQSP и CWQ.",
+      "quotes": [
+        {
+          "text": "We adopt a constrained breadth-first search to retrieve the reasoning paths",
+          "why": "Фиксирует алгоритм поиска путей по сгенерированному плану.",
+          "source_location": "§4.4, строка 149"
+        }
+      ],
+      "evaluation": {
+        "source_location": "§§5.1–5.2, таблица 1",
+        "unit": "%",
+        "columns": [
+          "method",
+          "WebQSP Hits@1",
+          "WebQSP F1",
+          "CWQ Hits@1",
+          "CWQ F1"
+        ],
+        "null_meaning": "Значение отсутствует в таблице статьи.",
+        "rows": [
+          [
+            "RoG",
+            85.7,
+            70.8,
+            62.6,
+            56.2
+          ],
+          [
+            "DECAF (DPR+FiD-3B)",
+            82.1,
+            78.8,
+            null,
+            null
+          ],
+          [
+            "UniKGQA",
+            77.2,
+            72.2,
+            51.2,
+            49.1
+          ],
+          [
+            "RnG-KBQA",
+            null,
+            76.2,
+            null,
+            null
+          ],
+          [
+            "ArcaneQA",
+            null,
+            75.3,
+            null,
+            null
+          ],
+          [
+            "KD-CoT",
+            68.6,
+            52.5,
+            55.7,
+            null
+          ],
+          [
+            "SR+NSM",
+            68.9,
+            64.1,
+            50.2,
+            47.1
+          ]
+        ],
+        "top_3_by_metric": {
+          "WebQSP Hits@1": [
+            "RoG",
+            "DECAF (DPR+FiD-3B)",
+            "UniKGQA"
+          ],
+          "WebQSP F1": [
+            "DECAF (DPR+FiD-3B)",
+            "RnG-KBQA",
+            "ArcaneQA"
+          ],
+          "CWQ Hits@1": [
+            "RoG",
+            "KD-CoT",
+            "UniKGQA"
+          ],
+          "CWQ F1": [
+            "RoG",
+            "UniKGQA",
+            "SR+NSM"
+          ]
+        },
+        "comparability": "Авторы использовали ранее опубликованные результаты ряда базовых методов. При обучении RoG только на WebQSP результат составляет 81.5 Hits@1 и 61.8 F1. При обучении только на CWQ он составляет 59.1 Hits@1 и 52.9 F1. См. приложение A.7.2, таблицы 14–15."
+      },
+      "ablation": {
+        "source_location": "§5.2, таблица 2",
+        "unit": "%",
+        "columns": [
+          "variant",
+          "WebQSP precision",
+          "WebQSP recall",
+          "WebQSP F1",
+          "CWQ precision",
+          "CWQ recall",
+          "CWQ F1"
+        ],
+        "rows": [
+          [
+            "RoG",
+            74.77,
+            75.84,
+            70.81,
+            57.69,
+            58.19,
+            56.17
+          ],
+          [
+            "Без планирования",
+            57.26,
+            50.16,
+            49.69,
+            35.35,
+            34.77,
+            33.76
+          ],
+          [
+            "Все ответы из найденных путей",
+            46.9,
+            79.85,
+            49.56,
+            18.88,
+            67.89,
+            22.26
+          ],
+          [
+            "Случайные планы",
+            38.66,
+            38.31,
+            35.24,
+            38.99,
+            39.29,
+            37.64
+          ],
+          [
+            "Голосование за пять ответов",
+            54.8,
+            60.44,
+            47.96,
+            22.92,
+            47.98,
+            26.52
+          ]
+        ],
+        "interpretation": "Без планирования F1 падает на 21.12 п. п. на WebQSP и на 22.41 п. п. на CWQ. Возврат всех ответов из найденных путей повышает полноту на обоих наборах и резко снижает точность, что показывает вклад модели в отбор ответов. Случайные планы дают меньший F1, чем отключение планирования, на WebQSP. На CWQ таблица показывает обратное соотношение: 37.64 против 33.76."
+      },
+      "strengths": [
+        {
+          "method": "RoG",
+          "evidence": "Планы ограничивают поиск последовательностями отношений, а модель фильтрует ответы по найденным путям. После подключения планировщика Hits@1 ChatGPT вырос с 66.77 до 81.51 на WebQSP и с 39.90 до 52.68 на CWQ без переобучения ChatGPT.",
+          "source_location": "§4.4, §5.2, таблица 2, §5.3, таблица 3"
+        },
+        {
+          "method": "DECAF",
+          "evidence": "Объединяет семантический разбор и генерацию ответов с помощью языковой модели.",
+          "source_location": "Приложение A.5"
+        },
+        {
+          "method": "UniKGQA",
+          "evidence": "Объединяет извлечение из графа и выполнение рассуждений в одной модели.",
+          "source_location": "Приложение A.5"
+        },
+        {
+          "method": "RnG-KBQA и ArcaneQA",
+          "evidence": "RnG-KBQA перечисляет и ранжирует запросы. ArcaneQA строит запрос поэтапно с учётом результатов предыдущих шагов.",
+          "source_location": "Приложение A.5"
+        },
+        {
+          "method": "KD-CoT и SR+NSM",
+          "evidence": "KD-CoT извлекает знания из графа для построения плана рассуждения. SR+NSM использует последовательности отношений для извлечения подграфа для многошаговых вопросов.",
+          "source_location": "§5.2 и приложение A.5"
+        }
+      ],
+      "evidence_limit": "Для базовых методов указаны механизмы из описаний авторов RoG. Причинный вклад этих механизмов по таблице 1 определить нельзя."
+    }
+  ],
+  "workers": [
+    "w01",
+    "w02",
+    "w03",
+    "w04"
+  ]
+}

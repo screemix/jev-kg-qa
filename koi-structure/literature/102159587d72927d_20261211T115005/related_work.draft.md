@@ -1,0 +1,9 @@
+Graph question answering systems differ in what they ask a model to predict. ChatKBQA and GMT-KBQA produce executable logical forms [1, 2]. ChatKBQA fine-tunes Llama 2 to generate a logical form before grounding its entities and relations through retrieval, while GMT-KBQA retrieves candidates first and trains T5 jointly on disambiguation, relation classification and logical-form generation. Path-based systems give an LLM graph evidence for answer generation [3–5]. GNN-RAG uses a graph neural network to score candidate nodes and extracts shortest paths to them. RoG predicts relation sequences with Llama2-Chat-7B and follows those sequences in the graph. RPO-RAG retrieves paths by semantic matching, applies relation-aware preference training and groups paths by candidate answer for the LLM.
+
+Across the five selected papers, the unweighted mean of the two published answer F1 scores ranks ChatKBQA (without oracle entity links) first at 78.8, GMT-KBQA second at 76.8 and RPO-RAG (Llama 3.1 8B) third at 72.9, subject to differences in evaluation protocols. RPO-RAG leads WebQSP F1 (81.3), and ChatKBQA and GMT-KBQA lead CWQ F1 (77.8 and 77.0). Component ablations connect these results to relation-aware training and answer-centered prompts [4], post-generation entity and relation grounding [1], and joint training of the auxiliary linking tasks [2]. Hit and Hits@1 have different definitions across these papers. The staged input leaves our system unspecified. Its graph search, answer representation and training would determine the direct comparison.
+
+[1] [ChatKBQA](https://aclanthology.org/2024.findings-acl.122.pdf)  
+[2] [Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases](https://aclanthology.org/2022.coling-1.145.pdf)  
+[3] [GNN-RAG](https://aclanthology.org/2025.findings-acl.856.pdf)  
+[4] [RPO-RAG](https://arxiv.org/html/2601.19225v1)  
+[5] [Reasoning on Graphs](https://arxiv.org/html/2310.01061v2)

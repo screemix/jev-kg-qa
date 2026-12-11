@@ -1,0 +1,33 @@
+{
+  "worker_id": "w02",
+  "judgments": [
+    {
+      "their_paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "my_paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "similar": false,
+      "confidence": 0.94,
+      "rationale": "RPO-RAG uses embedding scores to guide graph traversal, filters path endpoints by predicted answer type, and gives paths grouped by endpoint to an answer generator. ChatKBQA uses similarity scores to ground entities and predicates in generated S-expressions, then executes the grounded forms as SPARQL to obtain answers."
+    },
+    {
+      "their_paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "my_paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "similar": true,
+      "confidence": 0.92,
+      "rationale": "Both generate candidate symbolic plans from the question before using those plans to access Freebase. RoG generates relation sequences that constrain breadth-first path retrieval and provides the paths to an answer generator. ChatKBQA generates S-expressions, grounds their entities and predicates by similarity, and obtains answers by executing SPARQL."
+    },
+    {
+      "their_paper_title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+      "my_paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "similar": true,
+      "confidence": 0.99,
+      "rationale": "Both generate candidate S-expressions, resolve Freebase identifiers, convert the expressions to SPARQL, and return query results. The multi-task method retrieves entity and relation candidates before generation and stops at the first non-empty result. ChatKBQA generates forms before retrieval-based grounding and uses the first executable query."
+    },
+    {
+      "their_paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "my_paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "similar": false,
+      "confidence": 0.93,
+      "rationale": "GNN-RAG ranks answer nodes with a GNN and passes shortest paths to those nodes as evidence for an answer generator. ChatKBQA generates and grounds logical forms that return answers through SPARQL execution. The optional RoG retriever in GNN-RAG adds relation-guided paths to the generator's evidence."
+    }
+  ]
+}

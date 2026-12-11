@@ -1,0 +1,13 @@
+[
+  {
+    "run_id": "102159587d72927d_20261211T115005",
+    "query_hash": "102159587d72927d",
+    "question": "Which models are used to find answers in a graph? How do they differ from our approach? Which three methods rank highest on the evaluation metrics, and what strengths contribute to their performance?",
+    "created_at": "2026-12-11T11:50:05Z",
+    "count": 5,
+    "status": "staged",
+    "cluster_backend": "cursor_chat",
+    "path": "literature/102159587d72927d_20261211T115005",
+    "report_markdown": "literature/102159587d72927d_20261211T115005/report.md"
+  }
+]

@@ -1,0 +1,298 @@
+{
+  "run_id": "102159587d72927d_20261211T115005",
+  "query_hash": "102159587d72927d",
+  "question": "Which models are used to find answers in a graph? How do they differ from our approach? Which three methods rank highest on the evaluation metrics, and what strengths contribute to their performance?",
+  "created_at": "2026-12-11T11:50:05Z",
+  "status": "completed",
+  "count": 5,
+  "papers": [
+    {
+      "title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "url": "https://aclanthology.org/2024.findings-acl.122.pdf",
+      "selected_url": "https://doi.org/10.18653/v1/2024.findings-acl.122",
+      "authors": "Haoran Luo, Haihong E, Zichen Tang, Shiyao Peng, Yikai Guo, Wentai Zhang, Chenghao Ma, Guanting Dong, Meina Song, Wei Lin, Yifan Zhu, Anh Tuan Luu",
+      "year": 2024,
+      "method": "ChatKBQA",
+      "cluster_key": "logical-forms",
+      "primary_cluster_key": "logical-forms",
+      "tldr": "A fine-tuned Llama 2 parser generates a logical form, then SimCSE retrieval grounds it in Freebase.",
+      "query_answer": "ChatKBQA uses Llama-2-7B on WebQSP and Llama-2-13B on CWQ. It retrieves entities and relations after generating the logical form, converts the grounded form to SPARQL and uses the query results as answers. It has the highest mean published F1 among the selected methods.",
+      "quotes": [
+        {
+          "text": "first generating the logical form with fine-tuned LLMs",
+          "why": "Establishes that logical-form generation precedes graph grounding.",
+          "source_location": "Abstract, p. 2039"
+        }
+      ]
+    },
+    {
+      "title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+      "paper_title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+      "url": "https://aclanthology.org/2022.coling-1.145.pdf",
+      "selected_url": "https://aclanthology.org/2022.coling-1.145/",
+      "authors": "Xixin Hu, Xuan Wu, Yiheng Shu, Yuzhong Qu",
+      "year": 2022,
+      "method": "GMT-KBQA",
+      "cluster_key": "logical-forms",
+      "primary_cluster_key": "logical-forms",
+      "tldr": "BERT retrieval and a multitask T5-base parser produce an executable Freebase query.",
+      "query_answer": "GMT-KBQA retrieves candidates before parsing and trains on entity disambiguation, relation classification and logical-form generation together. It runs candidate SPARQL queries until one returns results. The joint approach ranks second on mean published F1.",
+      "quotes": [
+        {
+          "text": "they are executed in turn until a non-empty query result is returned",
+          "why": "Explains how the system chooses among executable query candidates.",
+          "source_location": "§3.1, p. 1691"
+        }
+      ]
+    },
+    {
+      "title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "url": "https://aclanthology.org/2025.findings-acl.856.pdf",
+      "selected_url": "https://doi.org/10.18653/v1/2025.findings-acl.856",
+      "authors": "Costas Mavromatis, George Karypis",
+      "year": 2025,
+      "method": "GNN-RAG",
+      "cluster_key": "graph-paths",
+      "primary_cluster_key": "graph-paths",
+      "tldr": "A GNN scores graph nodes and passes shortest paths to a tuned Llama2-Chat-7B answer generator.",
+      "query_answer": "GNN-RAG selects candidates from a question-specific subgraph and retrieves shortest paths from question entities to those candidates. Its +RA variant combines GNN and RoG paths, improving CWQ F1 from 59.4 to 60.4.",
+      "quotes": [
+        {
+          "text": "the shortest paths connecting the question entities to the candidate answers",
+          "why": "Identifies the paths that become evidence for the answer model.",
+          "source_location": "§4.2, p. 16687"
+        }
+      ]
+    },
+    {
+      "title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "url": "https://arxiv.org/html/2310.01061v2",
+      "selected_url": "https://www.zotero.org/users/19886726/items/GKMQWHB4",
+      "authors": "Linhao Luo, Yuan-Fang Li, Gholamreza Haffari, Shirui Pan",
+      "year": 2024,
+      "method": "RoG",
+      "cluster_key": "graph-paths",
+      "primary_cluster_key": "graph-paths",
+      "tldr": "Llama2-Chat-7B plans relation sequences and answers from graph paths that instantiate them.",
+      "query_answer": "RoG generates three relation plans and uses constrained breadth-first search to retrieve corresponding paths. Its planning and answer reasoning both improve F1 in the paper’s ablations.",
+      "quotes": [
+        {
+          "text": "We adopt a constrained breadth-first search to retrieve the reasoning paths",
+          "why": "Identifies the graph search algorithm that executes the generated relation plans.",
+          "source_location": "§4.4, строка 149"
+        }
+      ]
+    },
+    {
+      "title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "url": "https://arxiv.org/html/2601.19225v1",
+      "selected_url": "https://arxiv.org/abs/2601.19225",
+      "authors": "Kaehyun Um, KyuHwan Yeom, Haerim Yang, Minyoung Choi, Hyeongjun Yang, Kyong-Ho Lee",
+      "year": 2026,
+      "method": "RPO-RAG",
+      "cluster_key": "graph-paths",
+      "primary_cluster_key": "graph-paths",
+      "tldr": "Sentence-BERT retrieves paths and a relation-aware Llama model answers from evidence grouped by candidate.",
+      "query_answer": "RPO-RAG uses semantic scoring and dynamic beam search for paths. Relation-level preference training and candidate-centered evidence help the LLM use those paths. The Llama 3.1 8B setting leads published WebQSP F1 among the five methods.",
+      "quotes": [
+        {
+          "text": "paths are grouped by their end entities",
+          "why": "Explains how the prompt combines evidence for each candidate answer.",
+          "source_location": "§3.3, Answer-Centered Prompt Optimization"
+        }
+      ]
+    }
+  ],
+  "cluster_backend": "multi_agent",
+  "worker_count": 4,
+  "clusters": [
+    {
+      "key": "logical-forms",
+      "label": "Executable logical forms",
+      "description": "Generate a symbolic query and execute it on Freebase. Candidate linking occurs before or after parsing.",
+      "similarity_basis": "Generate a symbolic query and execute it on Freebase. Candidate linking occurs before or after parsing.",
+      "paper_titles": [
+        "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+        "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases"
+      ],
+      "papers": [
+        {
+          "title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+          "paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+          "url": "https://aclanthology.org/2024.findings-acl.122.pdf",
+          "selected_url": "https://doi.org/10.18653/v1/2024.findings-acl.122",
+          "authors": "Haoran Luo, Haihong E, Zichen Tang, Shiyao Peng, Yikai Guo, Wentai Zhang, Chenghao Ma, Guanting Dong, Meina Song, Wei Lin, Yifan Zhu, Anh Tuan Luu",
+          "year": 2024,
+          "method": "ChatKBQA",
+          "cluster_key": "logical-forms",
+          "primary_cluster_key": "logical-forms",
+          "tldr": "A fine-tuned Llama 2 parser generates a logical form, then SimCSE retrieval grounds it in Freebase.",
+          "query_answer": "ChatKBQA uses Llama-2-7B on WebQSP and Llama-2-13B on CWQ. It retrieves entities and relations after generating the logical form, converts the grounded form to SPARQL and uses the query results as answers. It has the highest mean published F1 among the selected methods.",
+          "quotes": [
+            {
+              "text": "first generating the logical form with fine-tuned LLMs",
+              "why": "Establishes that logical-form generation precedes graph grounding.",
+              "source_location": "Abstract, p. 2039"
+            }
+          ]
+        },
+        {
+          "title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+          "paper_title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+          "url": "https://aclanthology.org/2022.coling-1.145.pdf",
+          "selected_url": "https://aclanthology.org/2022.coling-1.145/",
+          "authors": "Xixin Hu, Xuan Wu, Yiheng Shu, Yuzhong Qu",
+          "year": 2022,
+          "method": "GMT-KBQA",
+          "cluster_key": "logical-forms",
+          "primary_cluster_key": "logical-forms",
+          "tldr": "BERT retrieval and a multitask T5-base parser produce an executable Freebase query.",
+          "query_answer": "GMT-KBQA retrieves candidates before parsing and trains on entity disambiguation, relation classification and logical-form generation together. It runs candidate SPARQL queries until one returns results. The joint approach ranks second on mean published F1.",
+          "quotes": [
+            {
+              "text": "they are executed in turn until a non-empty query result is returned",
+              "why": "Explains how the system chooses among executable query candidates.",
+              "source_location": "§3.1, p. 1691"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "graph-paths",
+      "label": "Graph paths for answer generation",
+      "description": "Retrieve concrete graph paths and use them as evidence for an LLM. Node scoring, relation planning and semantic path matching give different ways of selecting evidence.",
+      "similarity_basis": "Retrieve concrete graph paths and use them as evidence for an LLM. Node scoring, relation planning and semantic path matching give different ways of selecting evidence.",
+      "paper_titles": [
+        "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+        "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+        "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering"
+      ],
+      "papers": [
+        {
+          "title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+          "paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+          "url": "https://aclanthology.org/2025.findings-acl.856.pdf",
+          "selected_url": "https://doi.org/10.18653/v1/2025.findings-acl.856",
+          "authors": "Costas Mavromatis, George Karypis",
+          "year": 2025,
+          "method": "GNN-RAG",
+          "cluster_key": "graph-paths",
+          "primary_cluster_key": "graph-paths",
+          "tldr": "A GNN scores graph nodes and passes shortest paths to a tuned Llama2-Chat-7B answer generator.",
+          "query_answer": "GNN-RAG selects candidates from a question-specific subgraph and retrieves shortest paths from question entities to those candidates. Its +RA variant combines GNN and RoG paths, improving CWQ F1 from 59.4 to 60.4.",
+          "quotes": [
+            {
+              "text": "the shortest paths connecting the question entities to the candidate answers",
+              "why": "Identifies the paths that become evidence for the answer model.",
+              "source_location": "§4.2, p. 16687"
+            }
+          ]
+        },
+        {
+          "title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+          "paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+          "url": "https://arxiv.org/html/2310.01061v2",
+          "selected_url": "https://www.zotero.org/users/19886726/items/GKMQWHB4",
+          "authors": "Linhao Luo, Yuan-Fang Li, Gholamreza Haffari, Shirui Pan",
+          "year": 2024,
+          "method": "RoG",
+          "cluster_key": "graph-paths",
+          "primary_cluster_key": "graph-paths",
+          "tldr": "Llama2-Chat-7B plans relation sequences and answers from graph paths that instantiate them.",
+          "query_answer": "RoG generates three relation plans and uses constrained breadth-first search to retrieve corresponding paths. Its planning and answer reasoning both improve F1 in the paper’s ablations.",
+          "quotes": [
+            {
+              "text": "We adopt a constrained breadth-first search to retrieve the reasoning paths",
+              "why": "Identifies the graph search algorithm that executes the generated relation plans.",
+              "source_location": "§4.4, строка 149"
+            }
+          ]
+        },
+        {
+          "title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+          "paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+          "url": "https://arxiv.org/html/2601.19225v1",
+          "selected_url": "https://arxiv.org/abs/2601.19225",
+          "authors": "Kaehyun Um, KyuHwan Yeom, Haerim Yang, Minyoung Choi, Hyeongjun Yang, Kyong-Ho Lee",
+          "year": 2026,
+          "method": "RPO-RAG",
+          "cluster_key": "graph-paths",
+          "primary_cluster_key": "graph-paths",
+          "tldr": "Sentence-BERT retrieves paths and a relation-aware Llama model answers from evidence grouped by candidate.",
+          "query_answer": "RPO-RAG uses semantic scoring and dynamic beam search for paths. Relation-level preference training and candidate-centered evidence help the LLM use those paths. The Llama 3.1 8B setting leads published WebQSP F1 among the five methods.",
+          "quotes": [
+            {
+              "text": "paths are grouped by their end entities",
+              "why": "Explains how the prompt combines evidence for each candidate answer.",
+              "source_location": "§3.3, Answer-Centered Prompt Optimization"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "paper_assignments": [
+    {
+      "paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "primary_cluster_key": "logical-forms",
+      "cluster_keys": [
+        "logical-forms"
+      ],
+      "membership_scores": {
+        "logical-forms": 1.0
+      },
+      "rationale": "A fine-tuned Llama 2 parser generates a logical form, then SimCSE retrieval grounds it in Freebase."
+    },
+    {
+      "paper_title": "Logical Form Generation via Multi-task Learning for Complex Question Answering over Knowledge Bases",
+      "primary_cluster_key": "logical-forms",
+      "cluster_keys": [
+        "logical-forms"
+      ],
+      "membership_scores": {
+        "logical-forms": 1.0
+      },
+      "rationale": "BERT retrieval and a multitask T5-base parser produce an executable Freebase query."
+    },
+    {
+      "paper_title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
+      "primary_cluster_key": "graph-paths",
+      "cluster_keys": [
+        "graph-paths"
+      ],
+      "membership_scores": {
+        "graph-paths": 1.0
+      },
+      "rationale": "A GNN scores graph nodes and passes shortest paths to a tuned Llama2-Chat-7B answer generator."
+    },
+    {
+      "paper_title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+      "primary_cluster_key": "graph-paths",
+      "cluster_keys": [
+        "graph-paths"
+      ],
+      "membership_scores": {
+        "graph-paths": 1.0
+      },
+      "rationale": "Llama2-Chat-7B plans relation sequences and answers from graph paths that instantiate them."
+    },
+    {
+      "paper_title": "RPO-RAG: Aligning Small LLMs with Relation-aware Preference Optimization for Knowledge Graph Question Answering",
+      "primary_cluster_key": "graph-paths",
+      "cluster_keys": [
+        "graph-paths"
+      ],
+      "membership_scores": {
+        "graph-paths": 1.0
+      },
+      "rationale": "Sentence-BERT retrieves paths and a relation-aware Llama model answers from evidence grouped by candidate."
+    }
+  ],
+  "related_work_markdown": "ChatKBQA and GMT-KBQA answer questions by generating executable logical forms [1, 2]. ChatKBQA fine-tunes Llama 2 to generate a logical form, then retrieves and substitutes knowledge-base entity and relation identifiers before execution. GMT-KBQA retrieves candidate entities and relations before generation and trains T5-base jointly on entity disambiguation, relation classification, and logical-form generation.\n\nGNN-RAG, RoG, and RPO-RAG use graph paths as evidence for answer generation [3–5]. GNN-RAG uses a graph neural network to score candidate answer nodes and extracts shortest paths from question entities to those candidates for a fine-tuned Llama2-Chat-7B. Its +RA variant adds paths retrieved by RoG. RoG uses Llama2-Chat-7B to predict relation sequences, retrieves graph paths that follow those sequences, and generates answers from the retrieved evidence. RPO-RAG uses question–path similarity to sample training evidence, retrieves paths with Sentence-BERT and dynamic beam search, applies relation-aware preference optimization, and groups retrieved paths by candidate answer in the reasoner's prompt.\n\nThe project materials leave our approach's graph search, answer representation, and training unspecified, so a direct comparison remains open. If our system executes logical forms, the comparison with [1] and [2] turns on when it grounds entities and relations and whether it supervises grounding jointly with parsing. If it generates answers from graph evidence, the comparison with [3–5] turns on what selects that evidence, whether it groups paths by candidate answer, and whether training supervises node scores, relation sequences, or path preferences. If it returns graph nodes directly, compare the node ranking with GNN-RAG's candidate scorer and evaluate the effect of the downstream generation step separately.\n\nUsing the unweighted mean of published WebQSP and CWQ answer F1 percentages, the descriptive cross-paper ranking is ChatKBQA without gold entity links (79.8 and 77.8, mean 78.8), GMT-KBQA with T5-base (76.6 and 77.0, mean 76.8), RPO-RAG with Llama 3.1 8B (81.3 and 64.5, mean 72.9), GNN-RAG+RA (73.5 and 60.4, mean 67.0), and RoG (70.8 and 56.2, mean 63.5). RPO-RAG leads on WebQSP, while ChatKBQA leads on CWQ. The papers use different supervision, entity-linking assumptions, backbones, and scoring protocols. ChatKBQA, for example, uses Llama-2-7B on WebQSP and Llama-2-13B on CWQ. [1–5]\n\nGNN-RAG's answer Hit credits an exact match to any gold answer in the generated response. Table 1 reports 90.7% and 68.7% for GNN-RAG+RA on WebQSP and CWQ, respectively. Its H@1 checks the first predicted answer, and Table 4 reports 80.6% and 61.7% for the base iterative GNN. Retrieval Hit@k checks whether any gold answer appears among the top k retrieved nodes before generation. GNN-RAG's Table 1 also reproduces RoG's 85.7% and 62.6% under Hit, while RoG's original Table 1 labels those same values Hits@1. RPO-RAG reports answer Hit of 89.9% and 72.3% for its Llama 3.1 8B configuration, crediting a correct answer anywhere in the prediction. The evaluation table uses the labels from each method’s own paper. [3–5]\n\nWithin-paper ablations identify which components helped under each study's evaluation. In ChatKBQA's Llama-2-7B ablation, removing post-generation entity retrieval cost about 15 F1 points on average across beam sizes, showing the contribution of grounding generated entities. Removing both auxiliary tasks from GMT-KBQA reduced WebQSP F1 from 76.6 to 74.7 and CWQ F1 from 77.0 to 74.0, supporting joint training for disambiguation and relation classification. Adding RoG paths to base GNN-RAG raised F1 from 71.3 to 73.5 on WebQSP and from 59.4 to 60.4 on CWQ. Removing RoG’s relation planning reduced F1 from 70.81 to 49.69 on WebQSP and from 56.17 to 33.76 on CWQ. In RPO-RAG's Llama2-7B ablation, removing relation-aware optimization reduced WebQSP and CWQ F1 from 77.8 and 59.2 to 66.5 and 54.2. Replacing the answer-centered prompt with flat paths reduced them to 65.7 and 47.5. These RPO-RAG ablations use a different backbone from the ranked Llama 3.1 8B configuration. [1–5]\n\n[1] [ChatKBQA](https://aclanthology.org/2024.findings-acl.122.pdf)  \n[2] [GMT-KBQA](https://aclanthology.org/2022.coling-1.145.pdf)  \n[3] [GNN-RAG](https://aclanthology.org/2025.findings-acl.856.pdf)  \n[4] [Reasoning on Graphs](https://arxiv.org/html/2310.01061v2)  \n[5] [RPO-RAG](https://arxiv.org/html/2601.19225v1)\n",
+  "rw_critic_score": 88
+}

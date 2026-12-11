@@ -1,0 +1,380 @@
+{
+  "worker_id": "w02",
+  "missing_glossaries": [
+    {
+      "path": "/Users/alla/Documents/tree/glossary.txt",
+      "reason": "No such file or directory"
+    },
+    {
+      "path": "/Users/alla/Documents/tree/jev-kg-qa/koi-structure/glossary.txt",
+      "reason": "No such file or directory"
+    }
+  ],
+  "findings": [
+    {
+      "method": "ChatKBQA",
+      "paper_title": "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models",
+      "paper_url": "https://aclanthology.org/2024.findings-acl.122.pdf",
+      "answer": {
+        "models": "The main evaluation uses LoRA-tuned Llama-2-7B on WebQSP and Llama-2-13B on CWQ, with beam sizes 15 and 8 respectively and SimCSE for entity and relation grounding. The paper also tests Baichuan2-7B, Baichuan2-13B and ChatGLM2-6B as generators and Contriever and BM25 as retrievers. Baselines include information retrieval, stepwise and sequence-to-sequence semantic parsing, and LLM-based methods.",
+        "difference_from_our_approach": "The project approach was not supplied, so a direct comparison is undetermined. The comparison in the paper concerns pipeline order: ChatKBQA generates logical forms from the question before grounding them in Freebase, while retrieve-then-generate baselines use retrieved material to condition generation.",
+        "ranking": "ChatKBQA leads all six columns in Table 1 among rows without oracle entity linking. The next methods depend on the benchmark and metric. The paper supplies no aggregate ranking, and several baselines report only one score."
+      },
+      "solution_summary": "A fine-tuned LLM generates candidate S-expressions from a natural-language question. Similarity retrieval maps entity mentions to Freebase identifiers and relation strings to graph predicates. The system converts grounded candidates to SPARQL in order and returns the answer set from the first executable query.",
+      "quotes": [
+        {
+          "text": "first generating the logical form with fine-tuned LLMs",
+          "why": "Identifies the stage that precedes graph grounding.",
+          "source_location": "Abstract, p. 2039"
+        },
+        {
+          "text": "using oracle entity linking annotations",
+          "why": "Explains the asterisk and the difference in evaluation conditions.",
+          "source_location": "Table 1 caption, p. 2044"
+        }
+      ],
+      "evaluation": {
+        "source_location": "§§5.1–5.2, Table 1, p. 2044. Expanded baseline comparison in Appendix D, Table 5, p. 2052.",
+        "units": "Percent. Null means unreported. An asterisk denotes oracle entity linking annotations.",
+        "metrics": "F1 measures coverage of the answer set, Hits@1 measures top-ranked answer correctness, and Acc measures strict exact-match accuracy.",
+        "columns": [
+          "Method",
+          "WebQSP F1",
+          "WebQSP Hits@1",
+          "WebQSP Acc",
+          "CWQ F1",
+          "CWQ Hits@1",
+          "CWQ Acc"
+        ],
+        "table_1": [
+          [
+            "KV-Mem",
+            34.5,
+            46.7,
+            null,
+            15.7,
+            21.1,
+            null
+          ],
+          [
+            "PullNet",
+            null,
+            68.1,
+            null,
+            null,
+            47.2,
+            null
+          ],
+          [
+            "EmbedKGQA*",
+            null,
+            66.6,
+            null,
+            null,
+            44.7,
+            null
+          ],
+          [
+            "NSM+h*",
+            67.4,
+            74.3,
+            null,
+            44,
+            48.8,
+            null
+          ],
+          [
+            "TransferNet",
+            null,
+            71.4,
+            null,
+            null,
+            48.6,
+            null
+          ],
+          [
+            "Subgraph Retrieval*",
+            64.1,
+            69.5,
+            null,
+            47.1,
+            50.2,
+            null
+          ],
+          [
+            "STAGG",
+            71.7,
+            null,
+            63.9,
+            null,
+            null,
+            null
+          ],
+          [
+            "UHop",
+            68.5,
+            null,
+            null,
+            29.8,
+            null,
+            null
+          ],
+          [
+            "Topic Units",
+            67.9,
+            68.2,
+            null,
+            36.5,
+            39.3,
+            null
+          ],
+          [
+            "QGG",
+            74,
+            73,
+            null,
+            40.4,
+            44.1,
+            null
+          ],
+          [
+            "UniKGQA*",
+            72.2,
+            77.2,
+            null,
+            49.4,
+            51.2,
+            null
+          ],
+          [
+            "CBR-KBQA",
+            72.8,
+            null,
+            69.9,
+            70,
+            70.4,
+            67.1
+          ],
+          [
+            "RnG-KBQA",
+            75.6,
+            null,
+            71.1,
+            null,
+            null,
+            null
+          ],
+          [
+            "Program Transfer*",
+            76.5,
+            74.6,
+            null,
+            58.7,
+            58.1,
+            null
+          ],
+          [
+            "TIARA*",
+            78.9,
+            75.2,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "GMT-KBQA",
+            76.6,
+            null,
+            73.1,
+            77,
+            null,
+            72.2
+          ],
+          [
+            "UnifiedSKG",
+            73.9,
+            null,
+            null,
+            68.8,
+            null,
+            null
+          ],
+          [
+            "DecAF",
+            78.8,
+            82.1,
+            null,
+            null,
+            70.4,
+            null
+          ],
+          [
+            "FC-KBQA",
+            76.9,
+            null,
+            null,
+            56.4,
+            null,
+            null
+          ],
+          [
+            "StructGPT*",
+            72.6,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "Pangu",
+            79.6,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "ToG*",
+            null,
+            82.6,
+            null,
+            null,
+            69.5,
+            null
+          ],
+          [
+            "ChatKBQA",
+            79.8,
+            83.2,
+            73.8,
+            77.8,
+            82.7,
+            73.3
+          ],
+          [
+            "ChatKBQA*",
+            83.5,
+            86.4,
+            77.8,
+            81.3,
+            86,
+            76.8
+          ]
+        ],
+        "top_three_without_oracle_linking": {
+          "WebQSP F1": [
+            [
+              "ChatKBQA",
+              79.8
+            ],
+            [
+              "Pangu",
+              79.6
+            ],
+            [
+              "UniK-QA",
+              79.1
+            ]
+          ],
+          "WebQSP Hits@1": [
+            [
+              "ChatKBQA",
+              83.2
+            ],
+            [
+              "DecAF",
+              82.1
+            ],
+            [
+              "SKP",
+              79.6
+            ]
+          ],
+          "WebQSP Acc": [
+            [
+              "ChatKBQA",
+              73.8
+            ],
+            [
+              "GMT-KBQA",
+              73.1
+            ],
+            [
+              "RnG-KBQA",
+              71.1
+            ]
+          ],
+          "CWQ F1": [
+            [
+              "ChatKBQA",
+              77.8
+            ],
+            [
+              "GMT-KBQA",
+              77
+            ],
+            [
+              "CBR-KBQA",
+              70
+            ]
+          ],
+          "CWQ Hits@1": [
+            [
+              "ChatKBQA",
+              82.7
+            ],
+            [
+              "CBR-KBQA",
+              70.4
+            ],
+            [
+              "DecAF",
+              70.4
+            ]
+          ],
+          "CWQ Acc": [
+            [
+              "ChatKBQA",
+              73.3
+            ],
+            [
+              "GMT-KBQA",
+              72.2
+            ],
+            [
+              "CBR-KBQA",
+              67.1
+            ]
+          ]
+        },
+        "ranking_notes": "The rankings use the expanded Table 5, excluding oracle rows and retaining ties. In Table 1 alone, DecAF (78.8) is third for WebQSP F1 and UniKGQA is marked as oracle, making TransferNet (71.4) third for WebQSP Hits@1 among non-oracle rows. If all rows are sorted together, ChatKBQA* and ChatKBQA occupy the first two positions in every column. The next entries in metric order are Pangu, ToG*, GMT-KBQA, GMT-KBQA, CBR-KBQA and DecAF tied, and GMT-KBQA. Table 3 separately reports 82.6/85.2/77.5 for WebQSP with Llama-2-13B, LoRA and SimCSE at beam size 8, exceeding the non-oracle WebQSP row labeled best in Table 1. The rankings above retain the comparison-table figures as published."
+      },
+      "ablation_strengths": [
+        {
+          "method": "ChatKBQA",
+          "evidence": "F1 exceeded 70% with 20% of the fine-tuning data. Across beam sizes, the authors report about a 15 percentage-point average F1 gain from entity retrieval and about a 5-point gain from relation retrieval. Beam search improves the chance of producing an executable query.",
+          "source_location": "§5.3 and Figure 4(a–b), pp. 2044–2045; Appendix F, p. 2054"
+        },
+        {
+          "method": "ChatKBQA",
+          "evidence": "On WebQSP, Llama-2-7B without retrieval fragments in its generation input achieved EM/BM/SM of 63.5/74.7/91.1. All tested variants with DecAF fragments scored lower on all three measures. In a separate comparison, retrieval from generated logical forms improved average similarity for SimCSE, Contriever and BM25 compared with retrieval from raw questions. The reported efficiency measure was similarity.",
+          "source_location": "§5.4, Table 2, p. 2045; §5.6 and Figure 4(d), pp. 2045–2046"
+        },
+        {
+          "method": "Pangu; UniK-QA; DecAF; SKP",
+          "evidence": "Pangu constructs valid plans incrementally with a symbolic agent and uses a neural LM to score plausibility. UniK-QA converts multiple knowledge formats to text for a shared retriever-reader. DecAF combines direct answer generation with logical-form generation and retrieval from a linearized knowledge base. SKP uses structured pretraining, linearization and interval attention to improve subgraph retrieval and encoding.",
+          "source_location": "Appendix D, pp. 2053–2054"
+        },
+        {
+          "method": "GMT-KBQA; RnG-KBQA; CBR-KBQA; ToG",
+          "evidence": "GMT-KBQA jointly learns entity disambiguation, relation classification and logical-form generation with a shared T5 encoder. RnG-KBQA ranks candidate logical forms and refines them with a generator. CBR-KBQA retrieves and adapts prior question/logical-form pairs and can handle unseen relations without retraining. ToG uses beam search to let an LLM explore multiple graph reasoning paths. These are mechanism descriptions from the assigned paper, which reports ablations for ChatKBQA.",
+          "source_location": "Appendix D, pp. 2053–2054; §5.3, pp. 2044–2045"
+        }
+      ],
+      "method_source_locations": "§4 and Figure 3, pp. 2041–2043; §5.2, p. 2044; §5.7 and Table 3, p. 2046"
+    }
+  ]
+}
